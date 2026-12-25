@@ -147,6 +147,9 @@ FM1_INLINE void fm1_wifi_fallback_sdk(void)
 #define FM1_WIFI_WCID_ATTR(w) (0x6800u + 4u * (w))   /* its attribute: bit 0 the pairwise table, bits 1-3 the cipher */
 #define FM1_WIFI_SKEY(i) (0x6C00u + 32u * (i))       /* shared (group) key i of BSS 0 */
 #define FM1_WIFI_SKEY_MODE 0x7000u                   /* the shared keys' ciphers, 4 bits each */
+#define FM1_WIFI_SIV(i) FM1_WIFI_IVEIV((i) + (4u - (i) % 4u))
+#define FM1_WIFI_SEIV(i) (FM1_WIFI_SIV(i) + 4u)
+#define FM1_WIFI_CIPHER_TKIP 2u
 #define FM1_WIFI_CIPHER_CCMP 4u
 FM1_INLINE void fm1_wifi_key_wr(uint32_t r, const uint8_t *key)   /* a 32-byte key entry: key (16 B, or 0 = none), 0s */
 {
@@ -154,6 +157,13 @@ FM1_INLINE void fm1_wifi_key_wr(uint32_t r, const uint8_t *key)   /* a 32-byte k
     for (i = 0; i < 8u; i++)
         fm1_wifi_mac_wr(r + 4u * i, key && i < 4u ? (uint32_t)key[4 * i] | (uint32_t)key[4 * i + 1] << 8 |
                                                          (uint32_t)key[4 * i + 2] << 16 | (uint32_t)key[4 * i + 3] << 24 : 0u);
+}
+FM1_INLINE void fm1_wifi_key_wr32(uint32_t r, const uint8_t *key)   /* full 32-byte entry, or 0 = none */
+{
+    uint32_t i;
+    for (i = 0; i < 8u; i++)
+        fm1_wifi_mac_wr(r + 4u * i, key ? (uint32_t)key[4 * i] | (uint32_t)key[4 * i + 1] << 8 |
+                                           (uint32_t)key[4 * i + 2] << 16 | (uint32_t)key[4 * i + 3] << 24 : 0u);
 }
 FM1_INLINE void fm1_wifi_addr_wr(uint32_t r, const uint8_t *mac, uint32_t hi_or)   /* an address pair of words */
 {
