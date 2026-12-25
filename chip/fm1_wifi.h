@@ -149,7 +149,7 @@ FM1_INLINE void fm1_wifi_fallback_sdk(void)
 #define FM1_WIFI_SKEY_MODE 0x7000u                   /* the shared keys' ciphers, 4 bits each */
 #define FM1_WIFI_SIV(i) FM1_WIFI_IVEIV((i) + (4u - (i) % 4u))
 #define FM1_WIFI_SEIV(i) (FM1_WIFI_SIV(i) + 4u)
-#define FM1_WIFI_CIPHER_TKIP 2u
+#define FM1_WIFI_HW_CIPHER_TKIP 3u
 #define FM1_WIFI_CIPHER_CCMP 4u
 FM1_INLINE void fm1_wifi_key_wr(uint32_t r, const uint8_t *key)   /* a 32-byte key entry: key (16 B, or 0 = none), 0s */
 {
